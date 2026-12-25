@@ -60,146 +60,158 @@ export const DISTRICT_ARCHETYPES = [
   {
     id: 'harbor',
     label: 'Harbor Quays',
-    wallColors: ['#ead9bc', '#dec9a4', '#d4be98'],
-    roofColors: ['#b65336', '#a4482e', '#c46342'],
-    trimColor: '#4c8478',
-    awningPairs: [['#b84f34', '#f2e3c6'], ['#c9873d', '#efe1c4']],
+    wallColors: ['#f2e2c2', '#e4ca9e', '#d9a482', '#cfd9ce', '#e6c58a'],
+    roofColors: ['#c85434', '#a84228', '#387d73', '#ce773a', '#8c3e32'],
+    trimColor: '#3f8578',
+    awningPairs: [['#c64e32', '#f7ebd2'], ['#d28a38', '#f5e7ca'], ['#2e6f6a', '#f4e6ca']],
     elevBias: -0.5,
-    treeDensity: 0.16,
-    stallDensity: 0.34,
+    treeDensity: 0.24,
+    stallDensity: 0.38,
     roofStyle: 'gabled',
+    roofPool: ['gabled', 'gabled', 'stepped', 'hipped', 'terrace', 'mansard'],
   },
   {
     id: 'market_dome',
     label: 'Market Dome',
-    wallColors: ['#f0dfc0', '#e5cfab', '#d8be96'],
-    roofColors: ['#c25b39', '#b04d30', '#4f897d'],
-    trimColor: '#d09d48',
-    awningPairs: [['#c14e32', '#f4e6ca'], ['#3d766b', '#f2e4c7'], ['#d18b3c', '#f5e8cf']],
+    wallColors: ['#f6e6c4', '#ebd2a6', '#e6b78f', '#d5ded4', '#ecc87e'],
+    roofColors: ['#cc5b36', '#b1482c', '#3c8679', '#d4823a', '#316a6c'],
+    trimColor: '#d9a344',
+    awningPairs: [['#ca4c30', '#f8ecd2'], ['#367a6e', '#f6e8cc'], ['#db8c36', '#f9edd4']],
     elevBias: 0.0,
-    treeDensity: 0.18,
-    stallDensity: 0.52,
+    treeDensity: 0.28,
+    stallDensity: 0.56,
     roofStyle: 'domed',
+    roofPool: ['hipped', 'gabled', 'terrace', 'domed', 'stepped', 'terrace'],
   },
   {
     id: 'clocktower',
     label: 'Clocktower Ward',
-    wallColors: ['#e7d8be', '#d8c6a6', '#cbb694'],
-    roofColors: ['#9f462f', '#8d3c28', '#527874'],
-    trimColor: '#d9a94e',
-    awningPairs: [['#9e4630', '#efe2c7'], ['#526f68', '#f0e2c8']],
+    wallColors: ['#efe0c2', '#dfc8a2', '#d7b596', '#cbd6cf', '#e4c78c'],
+    roofColors: ['#ad472e', '#923a26', '#3d7670', '#315d64', '#be6938'],
+    trimColor: '#e0ae4e',
+    awningPairs: [['#a8462e', '#f4e8cd'], ['#3f7068', '#f5e8ce'], ['#c78436', '#f4e7cb']],
     elevBias: 0.5,
-    treeDensity: 0.22,
-    stallDensity: 0.28,
-    roofStyle: 'spire',
+    treeDensity: 0.30,
+    stallDensity: 0.32,
+    roofStyle: 'mansard',
+    roofPool: ['mansard', 'stepped', 'gabled', 'hipped', 'terrace', 'domed'],
   },
   {
     id: 'lighthouse',
     label: 'Lighthouse Point',
-    wallColors: ['#f1e4cb', '#e2d2b5', '#d5c4a5'],
-    roofColors: ['#b34730', '#963b29', '#416f68'],
-    trimColor: '#e2b65c',
-    awningPairs: [['#a84631', '#f3e6cc'], ['#2d5e64', '#efe2c6']],
+    wallColors: ['#f6ead2', '#e7d5b4', '#e4bda0', '#cde0da', '#ebd098'],
+    roofColors: ['#c24930', '#a03b28', '#33756d', '#2b5e66', '#cc733c'],
+    trimColor: '#e8bc5c',
+    awningPairs: [['#b8452e', '#f7ebd2'], ['#28636b', '#f3e6cb'], ['#d0843a', '#f6e9ce']],
     elevBias: 0.0,
-    treeDensity: 0.24,
-    stallDensity: 0.18,
-    roofStyle: 'beacon',
+    treeDensity: 0.32,
+    stallDensity: 0.24,
+    roofStyle: 'hipped',
+    roofPool: ['hipped', 'gabled', 'terrace', 'mansard', 'stepped', 'domed'],
   },
   {
     id: 'terraced_gardens',
     label: 'Terraced Gardens',
-    wallColors: ['#ede0c6', '#e0cfb0', '#d4c09c'],
-    roofColors: ['#c66541', '#b45435', '#9d4a30'],
-    trimColor: '#5c8a66',
-    awningPairs: [['#678655', '#f3e6cc'], ['#c4783e', '#f4e6cb']],
+    wallColors: ['#f4e6ca', '#e8d4af', '#e5bc96', '#d6e0ce', '#edd092'],
+    roofColors: ['#d1663e', '#bc5232', '#47866f', '#c97b3a', '#9e4730'],
+    trimColor: '#568f64',
+    awningPairs: [['#548655', '#f7ebd2'], ['#cf793c', '#f7ead0'], ['#3c7a6e', '#f5e8cc']],
     elevBias: 1.0,
-    treeDensity: 0.48,
-    stallDensity: 0.22,
+    treeDensity: 0.58,
+    stallDensity: 0.26,
     roofStyle: 'terrace',
+    roofPool: ['terrace', 'terrace', 'hipped', 'gabled', 'domed', 'stepped'],
   },
   {
     id: 'sluice_works',
     label: 'Sluice Works',
-    wallColors: ['#dfd0b4', '#cfc0a4', '#bfb094'],
-    roofColors: ['#8c4530', '#4b716b', '#7a3b2a'],
-    trimColor: '#cc9742',
-    awningPairs: [['#8b4730', '#eadbc0'], ['#486b66', '#ecdec4']],
+    wallColors: ['#e7d7b8', '#d6c29e', '#cfa78a', '#c4d2ce', '#dec088'],
+    roofColors: ['#9b482f', '#3c706a', '#823b29', '#2f5a60', '#ba6b3a'],
+    trimColor: '#d49d40',
+    awningPairs: [['#96482f', '#f0e2c6'], ['#3c6f68', '#f1e4c9'], ['#c48138', '#f2e5ca']],
     elevBias: -0.5,
-    treeDensity: 0.14,
-    stallDensity: 0.26,
-    roofStyle: 'industrial',
+    treeDensity: 0.20,
+    stallDensity: 0.30,
+    roofStyle: 'stepped',
+    roofPool: ['stepped', 'gabled', 'mansard', 'terrace', 'hipped', 'gabled'],
   },
   {
     id: 'observatory',
     label: 'Observatory Steps',
-    wallColors: ['#f2e5cc', '#e5d4b4', '#d8c4a0'],
-    roofColors: ['#4a847a', '#3d7169', '#b85a3a'],
-    trimColor: '#dfb158',
-    awningPairs: [['#3f736a', '#f5e8ce'], ['#c5843d', '#f4e6cb']],
+    wallColors: ['#f7ebd2', '#ead7b4', '#e2c09e', '#d2e2dc', '#eed294'],
+    roofColors: ['#3f867b', '#2f6f68', '#c45b39', '#386d78', '#d1823c'],
+    trimColor: '#e6b858',
+    awningPairs: [['#37786e', '#f8ecd4'], ['#ce853a', '#f7ead0'], ['#b94e34', '#f6e9ce']],
     elevBias: 1.0,
-    treeDensity: 0.30,
-    stallDensity: 0.20,
+    treeDensity: 0.38,
+    stallDensity: 0.24,
     roofStyle: 'domed',
+    roofPool: ['terrace', 'hipped', 'domed', 'gabled', 'mansard', 'terrace'],
   },
   {
     id: 'ferry_yards',
     label: 'Ferry Yards',
-    wallColors: ['#e3d1b2', '#d6c19e', '#c7b08c'],
-    roofColors: ['#a94c32', '#95412b', '#4d7772'],
-    trimColor: '#c99344',
-    awningPairs: [['#a94b31', '#efe0c3'], ['#3d6b6e', '#f0e1c6']],
+    wallColors: ['#ebd8b6', '#dcc59e', '#d6a584', '#c9d7d2', '#e4c184'],
+    roofColors: ['#b84f32', '#9e4129', '#3b7470', '#c77239', '#2f5d66'],
+    trimColor: '#d29a42',
+    awningPairs: [['#b44c30', '#f4e6ca'], ['#356c70', '#f4e6cc'], ['#cb853a', '#f5e8ce']],
     elevBias: -1.0,
-    treeDensity: 0.15,
-    stallDensity: 0.30,
+    treeDensity: 0.22,
+    stallDensity: 0.34,
     roofStyle: 'gabled',
+    roofPool: ['gabled', 'stepped', 'hipped', 'terrace', 'mansard', 'gabled'],
   },
   {
     id: 'bell_foundry',
     label: 'Bell Foundry',
-    wallColors: ['#e4d2b4', '#d5c09e', '#c6b08e'],
-    roofColors: ['#9a442d', '#843825', '#5d7c72'],
-    trimColor: '#dba54a',
-    awningPairs: [['#9a432d', '#f1e3c7'], ['#b97b38', '#f2e3c8']],
+    wallColors: ['#ecd9b8', '#ddc5a0', '#d8ae8d', '#cad5cd', '#e5c488'],
+    roofColors: ['#a9462d', '#8e3824', '#4a7f74', '#be6836', '#336268'],
+    trimColor: '#e2ab48',
+    awningPairs: [['#a4442c', '#f5e7cc'], ['#c47e36', '#f6e8ce'], ['#3d7369', '#f4e6ca']],
     elevBias: 0.5,
-    treeDensity: 0.16,
-    stallDensity: 0.24,
-    roofStyle: 'spire',
+    treeDensity: 0.24,
+    stallDensity: 0.28,
+    roofStyle: 'mansard',
+    roofPool: ['mansard', 'gabled', 'stepped', 'hipped', 'terrace', 'domed'],
   },
   {
     id: 'lantern_guild',
     label: 'Lantern Guildhall',
-    wallColors: ['#f1e2c4', '#e5d2af', '#d8c29b'],
-    roofColors: ['#bf5938', '#4c8379', '#a94b30'],
-    trimColor: '#e4b75a',
-    awningPairs: [['#c56a36', '#f5e8cf'], ['#3e726a', '#f4e6cb']],
+    wallColors: ['#f6e7c8', '#ead4ae', '#e6b892', '#d2dfd8', '#efc980'],
+    roofColors: ['#c95b37', '#3f8479', '#b24b2e', '#d48238', '#33696e'],
+    trimColor: '#ebb958',
+    awningPairs: [['#ce6b34', '#f8ecd4'], ['#37766d', '#f7ead0'], ['#be4c32', '#f6e8cd']],
     elevBias: 0.0,
-    treeDensity: 0.24,
-    stallDensity: 0.38,
+    treeDensity: 0.30,
+    stallDensity: 0.42,
     roofStyle: 'domed',
+    roofPool: ['hipped', 'gabled', 'domed', 'terrace', 'stepped', 'mansard'],
   },
   {
     id: 'salt_arcades',
     label: 'Salt Arcades',
-    wallColors: ['#efe4cf', '#e1d3b8', '#d2c2a4'],
-    roofColors: ['#be603e', '#a85134', '#58827a'],
-    trimColor: '#caa052',
-    awningPairs: [['#b85838', '#f5ead3'], ['#5c7f74', '#f4e8d0']],
+    wallColors: ['#f5ead4', '#e8d7b8', '#e2b995', '#cfe0d9', '#ebd094'],
+    roofColors: ['#c8603c', '#b04e32', '#44827a', '#cf7d3b', '#32666d'],
+    trimColor: '#d4a64e',
+    awningPairs: [['#c25836', '#f8eed8'], ['#457f75', '#f7ecd4'], ['#d48a3a', '#f7ebd2']],
     elevBias: -0.5,
-    treeDensity: 0.20,
-    stallDensity: 0.44,
+    treeDensity: 0.28,
+    stallDensity: 0.48,
     roofStyle: 'terrace',
+    roofPool: ['terrace', 'gabled', 'hipped', 'stepped', 'mansard', 'domed'],
   },
   {
     id: 'conservatory',
     label: 'Conservatory Isles',
-    wallColors: ['#eee2c9', '#dfd1b4', '#d1c0a0'],
-    roofColors: ['#518b80', '#447970', '#ba5d3d'],
-    trimColor: '#d7aa54',
-    awningPairs: [['#4f8377', '#f4e8d0'], ['#c57d3f', '#f4e6cc']],
+    wallColors: ['#f4e8ce', '#e6d6b6', '#e0be9c', '#cfe2d6', '#ebd196'],
+    roofColors: ['#438c80', '#36786e', '#c45d3b', '#4d8768', '#ce7c3a'],
+    trimColor: '#deb052',
+    awningPairs: [['#458578', '#f8eed6'], ['#ce7e3c', '#f7ebd2'], ['#5a8756', '#f6ead0']],
     elevBias: 0.5,
-    treeDensity: 0.52,
-    stallDensity: 0.25,
-    roofStyle: 'domed',
+    treeDensity: 0.58,
+    stallDensity: 0.28,
+    roofStyle: 'terrace',
+    roofPool: ['terrace', 'domed', 'hipped', 'gabled', 'terrace', 'mansard'],
   },
 ];
 
@@ -245,14 +257,14 @@ const PLACE_NOUNS_BY_KIND = {
 };
 
 const LANDMARK_TEMPLATES = [
-  { kind: 'lighthouse', prefix: 'Great Lighthouse', height: 4.9, color: '#f2e5cb', accent: '#c04e32', beacon: '#ffe08a', horizon: true },
-  { kind: 'clocktower', prefix: 'Brass Clocktower', height: 4.5, color: '#e4d2b2', accent: '#d8a548', beacon: '#ffd278', horizon: true },
-  { kind: 'market_dome', prefix: 'Copper Market Dome', height: 3.6, color: '#eddcc0', accent: '#4d887d', beacon: '#ffcb6b', horizon: true },
-  { kind: 'observatory', prefix: 'Grand Observatory', height: 4.1, color: '#f0e3ca', accent: '#467f76', beacon: '#8fd4e8', horizon: true },
-  { kind: 'sluice_tower', prefix: 'Tidewheel Lockhouse', height: 3.3, color: '#dccab0', accent: '#cc9540', beacon: '#ffb95e', horizon: true },
-  { kind: 'bell_spire', prefix: 'Harbor Bell Spire', height: 4.2, color: '#e6d5b8', accent: '#b35135', beacon: '#ffd784', horizon: true },
-  { kind: 'conservatory', prefix: 'Glass Conservatory', height: 3.1, color: '#e8dec9', accent: '#58968a', beacon: '#f7dc8d', horizon: false },
-  { kind: 'ferry_arch', prefix: 'Ferry Viaduct Gate', height: 3.2, color: '#dfd0b6', accent: '#a84e34', beacon: '#ffca72', horizon: false },
+  { kind: 'lighthouse', prefix: 'Great Lighthouse', height: 5.0, color: '#f5e8ce', accent: '#c94c2e', beacon: '#ffe28c', horizon: true },
+  { kind: 'clocktower', prefix: 'Brass Clocktower', height: 4.6, color: '#ead8b8', accent: '#dfa948', beacon: '#ffd57a', horizon: true },
+  { kind: 'market_dome', prefix: 'Copper Market Dome', height: 3.7, color: '#f2e0c2', accent: '#3d8a7e', beacon: '#ffcf6e', horizon: true },
+  { kind: 'observatory', prefix: 'Grand Observatory', height: 4.3, color: '#f4e7cd', accent: '#3a8076', beacon: '#7ad8f0', horizon: true },
+  { kind: 'sluice_tower', prefix: 'Tidewheel Lockhouse', height: 3.4, color: '#e2cfb4', accent: '#d29a40', beacon: '#ffbd5e', horizon: true },
+  { kind: 'bell_spire', prefix: 'Harbor Bell Spire', height: 4.3, color: '#ecdac0', accent: '#be5033', beacon: '#ffda86', horizon: true },
+  { kind: 'conservatory', prefix: 'Glass Conservatory', height: 3.2, color: '#ece2cd', accent: '#4c9487', beacon: '#f9e08f', horizon: false },
+  { kind: 'crane', prefix: 'Harbor Gantry Crane', height: 4.1, color: '#8f5d38', accent: '#dba546', beacon: '#ffd276', horizon: true },
 ];
 
 const LANTERN_COLORS = ['#ffd479', '#7ac7dc', '#ff9d5c', '#f4c45c', '#88d4b8', '#f5b27a'];
@@ -311,21 +323,28 @@ function makeTile(tx, ty, quarterIndex) {
     floorElev: 1.5,
     deckElev: 1.5,
     buildingHeight: 0,
+    buildingWidth: 0.44,
     wallColor: '#ead9bc',
     roofColor: '#b65336',
     trimColor: '#4c8478',
     roofStyle: 'gabled',
     windowsLit: 0,
     windowSeed: 0,
+    windowPattern: 0,
     hasAwning: false,
     awningColors: null,
     awningSide: 0,
+    hasBanner: false,
+    bannerColor: '#c45234',
+    hasBalcony: false,
+    hasRoofGarden: false,
     hasLantern: false,
     lanternColor: '#ffd479',
     hasTree: false,
     treeVariant: 0,
     hasStall: false,
     stallColor: null,
+    floodProp: null, // 'crates' | 'barrels' | 'signpost' | null
     bridgeAxis: null,
     landmarkId: null,
     sluiceId: null,
@@ -366,10 +385,16 @@ function layoutQuarterTiles(world, quarter, rng) {
       const ty = y0 + ly;
       const tile = getTile(world, tx, ty);
       tile.windowSeed = rng.int(1, 99999);
+      tile.windowPattern = rng.int(0, 3);
+      tile.buildingWidth = rng.range(0.39, 0.46);
       tile.wallColor = rng.pick(archetype.wallColors);
       tile.roofColor = rng.pick(archetype.roofColors);
       tile.trimColor = archetype.trimColor;
-      tile.roofStyle = archetype.roofStyle;
+      tile.roofStyle = archetype.roofPool ? rng.pick(archetype.roofPool) : archetype.roofStyle;
+      tile.hasBanner = rng.chance(0.28);
+      tile.bannerColor = rng.pick(['#c84b31', '#2f7a70', '#d88c32', '#943c38', '#3c6e85']);
+      tile.hasBalcony = rng.chance(0.32);
+      tile.hasRoofGarden = tile.roofStyle === 'terrace' && rng.chance(0.68);
 
       // Perimeter canals frame every quarter so the archipelago is a true navigable canal network.
       const isNorthCanal = ly === 0;
@@ -399,95 +424,138 @@ function layoutQuarterTiles(world, quarter, rng) {
         continue;
       }
 
-      // Hero Saffron Market quarter: crystal-clear side-by-side flooded market canal + dry stepped quay
+      // Hero Saffron Market quarter: wide 3-tile flooded market canal + spacious dry stepped quay promenade!
       if (isMarketHero) {
-        if (lx === 5 || lx === 6) {
-          // Wide Market Street that floods into a navigable canal at +2.0m!
+        if (lx >= 4 && lx <= 6) {
+          // Wide Market Street that floods into a grand navigable canal at +2.0m!
           tile.kind = TILE_KIND.STREET;
           tile.floorElev = 1.0;
           tile.deckElev = 1.0;
-          if (lx === 5 && (ly === 4 || ly === 8 || ly === 11)) tile.hasLantern = true;
-        } else if (lx === 7 || lx === 8 || ly === 8) {
-          // Dry raised stone quay & terrace directly beside the flooded market street!
-          tile.kind = (lx === 7 && ly === 7) ? TILE_KIND.SLUICE : TILE_KIND.TERRACE;
-          tile.floorElev = 2.5;
-          tile.deckElev = 2.5;
-          if ((lx === 8 && (ly === 4 || ly === 6 || ly === 10)) || (ly === 8 && lx === 10)) {
+          // Submerged street lamps poking out of floodwater
+          if ((lx === 4 && (ly === 5 || ly === 9)) || (lx === 6 && (ly === 3 || ly === 6 || ly === 10))) {
             tile.hasLantern = true;
           }
-          if (lx === 8 && (ly === 5 || ly === 9)) {
+          // Half-submerged market stalls & floating crates/barrels/signposts directly in the flooded street!
+          if (lx === 4 && (ly === 4 || ly === 7 || ly === 10)) {
+            tile.hasStall = true;
+            tile.stallColor = rng.pick(archetype.awningPairs);
+          } else if (lx === 6 && ly === 5) {
+            tile.hasStall = true;
+            tile.stallColor = ['#c84c30', '#f8ecd2'];
+          } else if ((lx === 5 && (ly === 4 || ly === 6 || ly === 10)) || (lx === 4 && ly === 8)) {
+            tile.floodProp = (ly % 3 === 0) ? 'barrels' : (ly % 2 === 0 ? 'crates' : 'signpost');
+          } else if (lx === 6 && (ly === 4 || ly === 9)) {
+            tile.floodProp = ly === 4 ? 'signpost' : 'barrels';
+          }
+        } else if (lx >= 7 && lx <= 9) {
+          // Spacious dry stepped stone quay & market promenade directly beside the flooded canal!
+          tile.kind = (lx === 7 && ly === 6) ? TILE_KIND.SLUICE : (lx === 8 ? TILE_KIND.PLAZA : TILE_KIND.TERRACE);
+          tile.floorElev = lx === 7 ? 2.4 : 2.6;
+          tile.deckElev = tile.floorElev;
+          if ((lx === 7 && (ly === 4 || ly === 8 || ly === 11)) || (lx === 9 && (ly === 5 || ly === 9))) {
+            tile.hasLantern = true;
+          }
+          if (lx === 8 && (ly === 5 || ly === 8 || ly === 10)) {
             tile.hasStall = true;
             tile.stallColor = rng.pick(archetype.awningPairs);
           }
-        } else if (ly === 5 && lx >= 2 && lx <= 4) {
+          if (lx === 9 && (ly === 4 || ly === 7 || ly === 11)) {
+            tile.hasTree = true;
+            tile.treeVariant = (ly % 2);
+          }
+        } else if (ly === 5 && lx >= 2 && lx <= 3) {
           // Tidal causeway branch
           tile.kind = TILE_KIND.CAUSEWAY;
           tile.floorElev = 0.0;
           tile.deckElev = 0.0;
-        } else if (ly === 6 && (lx === 3 || lx === 4)) {
+        } else if (ly === 6 && (lx === 2 || lx === 3)) {
           tile.kind = TILE_KIND.CANAL;
           tile.floorElev = -2.0;
           tile.deckElev = -2.0;
-        } else if (lx === 4 && ly === 7) {
+        } else if (lx === 3 && ly === 7) {
           tile.kind = TILE_KIND.BRIDGE;
           tile.floorElev = -1.5;
           tile.deckElev = 2.5;
           tile.bridgeAxis = 'x';
           tile.hasLantern = true;
-        } else if ((lx === 4 || lx === 9) && (ly === 3 || ly === 5 || ly === 7 || ly === 9 || ly === 11)) {
-          tile.kind = TILE_KIND.BUILDING;
-          tile.floorElev = 2.5;
-          tile.deckElev = 2.5;
-          tile.buildingHeight = rng.range(1.9, 3.4);
-          tile.windowsLit = rng.int(3, 7);
-          tile.hasAwning = true;
-          tile.awningColors = rng.pick(archetype.awningPairs);
-          tile.awningSide = lx === 4 ? 1 : 0;
-        } else if (lx === 2 || lx === 11 || ly === 2 || ly === 12) {
+        } else if (lx === 10 && ly >= 8 && ly <= 12) {
+          // Keep lower-right foreground open terrace with trees so hero & quay stay 100% unobstructed
           tile.kind = TILE_KIND.TERRACE;
-          tile.floorElev = 2.5;
-          tile.deckElev = 2.5;
-          if (rng.chance(0.28)) {
+          tile.floorElev = 2.6;
+          tile.deckElev = 2.6;
+          if (ly === 9 || ly === 11) {
             tile.hasTree = true;
-            tile.treeVariant = rng.int(0, 2);
+            tile.treeVariant = ly === 9 ? 1 : 0;
           }
-          if (rng.chance(0.22)) tile.hasLantern = true;
+          if (ly === 10) tile.hasLantern = true;
+        } else if (lx === 1 || lx === 12 || ly === 2 || ly === 12) {
+          tile.kind = TILE_KIND.TERRACE;
+          tile.floorElev = 2.6;
+          tile.deckElev = 2.6;
+          if (rng.chance(0.36)) {
+            tile.hasTree = true;
+            tile.treeVariant = rng.int(0, 1);
+          }
+          if (rng.chance(0.24)) tile.hasLantern = true;
         } else {
           tile.kind = TILE_KIND.BUILDING;
-          tile.floorElev = 2.5;
-          tile.deckElev = 2.5;
-          tile.buildingHeight = rng.range(1.6, 3.3);
-          tile.windowsLit = rng.int(2, 6);
-          if (rng.chance(0.55)) {
-            tile.hasAwning = true;
-            tile.awningColors = rng.pick(archetype.awningPairs);
-            tile.awningSide = rng.int(0, 1);
-          }
+          tile.floorElev = 2.6;
+          tile.deckElev = 2.6;
+          tile.buildingHeight = rng.range(1.4, 2.9);
+          tile.windowsLit = rng.int(3, 7);
+          tile.hasAwning = rng.chance(0.68);
+          tile.awningColors = rng.pick(archetype.awningPairs);
+          tile.awningSide = lx < 5 ? 1 : 0;
         }
         continue;
       }
 
-      // Hero Low Quarter Market (boat shot): long central flooded market arcade lined with stalls & arches
+      // Hero Low Quarter Market (boat shot): wide 3-tile flooded market street with water-level stalls & arches!
       if (isLowMarketHero) {
-        if (lx === 6 || lx === 7) {
-          tile.kind = (ly === 4) ? TILE_KIND.BRIDGE : TILE_KIND.STREET;
-          tile.floorElev = ly === 4 ? 0.0 : 1.0;
-          tile.deckElev = ly === 4 ? 2.5 : 1.0;
-          if (ly === 4) tile.bridgeAxis = 'x';
-          if (ly % 3 === 1 && lx === 6) tile.hasLantern = true;
-        } else if (lx === 5 || lx === 8) {
+        if (lx >= 5 && lx <= 7) {
+          if (ly === 3 && lx === 6) {
+            tile.kind = TILE_KIND.BRIDGE;
+            tile.floorElev = 0.0;
+            tile.deckElev = 2.6;
+            tile.bridgeAxis = 'x';
+            tile.hasLantern = true;
+          } else {
+            tile.kind = TILE_KIND.STREET;
+            tile.floorElev = 1.0;
+            tile.deckElev = 1.0;
+            if ((lx === 5 && (ly === 5 || ly === 7 || ly === 9)) || (lx === 7 && (ly === 4 || ly === 6 || ly === 8))) {
+              tile.hasStall = true;
+              tile.stallColor = rng.pick(archetype.awningPairs);
+            }
+            if ((lx === 5 && (ly === 6 || ly === 10)) || (lx === 7 && (ly === 5 || ly === 9))) {
+              tile.hasLantern = true;
+            }
+            if ((lx === 5 && ly === 8) || (lx === 7 && ly === 7) || (lx === 6 && ly === 5)) {
+              tile.floodProp = lx === 6 ? 'crates' : (ly % 2 === 0 ? 'barrels' : 'signpost');
+            }
+          }
+        } else if (lx === 4 || lx === 8) {
           tile.kind = TILE_KIND.TERRACE;
           tile.floorElev = 2.5;
           tile.deckElev = 2.5;
-          if (ly >= 2 && ly <= 12 && ly % 2 === 1) {
+          if (ly >= 2 && ly <= 11 && ly % 3 === 1) {
             tile.hasStall = true;
             tile.stallColor = rng.pick(archetype.awningPairs);
           }
           if (ly % 3 === 0) tile.hasLantern = true;
-        } else if (ly === 8) {
+          if (ly === 4 || ly === 10) {
+            tile.hasTree = true;
+            tile.treeVariant = ly === 4 ? 0 : 1;
+          }
+        } else if (lx === 9 && ly >= 8 && ly <= 12) {
+          // Keep foreground right open so hero boat + foaming wake are completely clear!
           tile.kind = TILE_KIND.TERRACE;
           tile.floorElev = 2.5;
           tile.deckElev = 2.5;
+          if (ly === 9) {
+            tile.hasTree = true;
+            tile.treeVariant = 1;
+          }
         } else if (lx === 3 || lx === 11 || ly === 3 || ly === 11) {
           tile.kind = TILE_KIND.STREET;
           tile.floorElev = 1.0;
@@ -496,40 +564,49 @@ function layoutQuarterTiles(world, quarter, rng) {
           tile.kind = TILE_KIND.BUILDING;
           tile.floorElev = 2.5;
           tile.deckElev = 2.5;
-          tile.buildingHeight = rng.range(1.8, 3.6);
+          tile.buildingHeight = rng.range(1.5, 3.0);
           tile.windowsLit = rng.int(3, 7);
-          tile.hasAwning = rng.chance(0.75);
+          tile.hasAwning = rng.chance(0.76);
           tile.awningColors = rng.pick(archetype.awningPairs);
           tile.awningSide = lx < 6 ? 1 : 0;
         }
         continue;
       }
 
-      // Hero Lighthouse Quarter (night shot): coastal harbor + tidal causeway leading to Lighthouse Quay
+      // Hero Lighthouse Quarter (night shot): deep harbor channel beside a risen dry lantern-lined causeway!
       if (isLighthouseHero) {
-        if (lx >= 9 && ly >= 4 && ly <= 10) {
+        if ((lx >= 9 && ly >= 3 && ly <= 11) || (lx === 8 && ly >= 7 && ly <= 11)) {
           tile.kind = TILE_KIND.CANAL;
           tile.floorElev = -2.5;
           tile.deckElev = -2.5;
-        } else if (ly === 7 && lx >= 4 && lx <= 8) {
+        } else if ((ly === 7 && lx >= 4 && lx <= 7) || (lx === 7 && ly >= 7 && ly <= 10)) {
+          // Prominent risen dry stone causeway lined with glowing lanterns!
           tile.kind = TILE_KIND.CAUSEWAY;
           tile.floorElev = 0.5;
           tile.deckElev = 0.5;
-          if (lx % 2 === 0) tile.hasLantern = true;
+          if (lx === 4 || lx === 6 || ly === 8 || ly === 10) tile.hasLantern = true;
         } else if (lx >= 5 && lx <= 8 && ly >= 4 && ly <= 6) {
           tile.kind = TILE_KIND.PLAZA;
           tile.floorElev = 2.0;
           tile.deckElev = 2.0;
-          if (lx === 6 && ly === 5) tile.hasLantern = true;
-          if (lx === 8 && ly === 6) tile.hasLantern = true;
+          if ((lx === 6 && ly === 5) || (lx === 8 && ly === 5) || (lx === 8 && ly === 6)) tile.hasLantern = true;
+        } else if (lx === 6 && ly >= 8 && ly <= 10) {
+          // Low terrace step beside causeway keeping foreground open and bright
+          tile.kind = TILE_KIND.TERRACE;
+          tile.floorElev = 1.6;
+          tile.deckElev = 1.6;
+          if (ly === 9) {
+            tile.hasTree = true;
+            tile.treeVariant = 0;
+          }
         } else if (lx === 4 || ly === 4 || lx === 10 || ly === 11) {
           tile.kind = TILE_KIND.TERRACE;
           tile.floorElev = 2.0;
           tile.deckElev = 2.0;
-          if (rng.chance(0.32)) tile.hasLantern = true;
-          if (rng.chance(0.28)) {
+          if (rng.chance(0.36)) tile.hasLantern = true;
+          if (rng.chance(0.32)) {
             tile.hasTree = true;
-            tile.treeVariant = rng.int(0, 2);
+            tile.treeVariant = rng.int(0, 1);
           }
         } else if (lx >= 1 && lx <= 3 && ly >= 8 && ly <= 10) {
           tile.kind = TILE_KIND.CANAL;
@@ -539,9 +616,9 @@ function layoutQuarterTiles(world, quarter, rng) {
           tile.kind = TILE_KIND.BUILDING;
           tile.floorElev = 2.0;
           tile.deckElev = 2.0;
-          tile.buildingHeight = rng.range(1.6, 3.0);
+          tile.buildingHeight = rng.range(1.4, 2.8);
           tile.windowsLit = rng.int(4, 8);
-          tile.hasAwning = rng.chance(0.45);
+          tile.hasAwning = rng.chance(0.5);
           tile.awningColors = rng.pick(archetype.awningPairs);
           tile.awningSide = rng.int(0, 1);
         }
@@ -566,6 +643,9 @@ function layoutQuarterTiles(world, quarter, rng) {
           tile.floorElev = streetElev;
           tile.deckElev = streetElev;
           if (rng.chance(0.24)) tile.hasLantern = true;
+          if (streetElev <= 1.0 && rng.chance(0.22)) {
+            tile.floodProp = rng.pick(['crates', 'barrels', 'signpost']);
+          }
         }
       } else if (isMarketAvenue && (lx === 7 || ly === 7)) {
         tile.kind = rng.chance(0.35) ? TILE_KIND.PLAZA : TILE_KIND.STREET;
@@ -575,29 +655,29 @@ function layoutQuarterTiles(world, quarter, rng) {
           tile.hasStall = true;
           tile.stallColor = rng.pick(archetype.awningPairs);
         }
-        if (rng.chance(0.22)) tile.hasLantern = true;
+        if (rng.chance(0.24)) tile.hasLantern = true;
       } else if (isUpperTerrace) {
         tile.kind = TILE_KIND.TERRACE;
         tile.floorElev = terraceElev;
         tile.deckElev = terraceElev;
-        if (rng.chance(archetype.treeDensity * 0.55)) {
+        if (rng.chance(archetype.treeDensity * 0.65)) {
           tile.hasTree = true;
-          tile.treeVariant = rng.int(0, 2);
+          tile.treeVariant = rng.int(0, 1);
         }
-        if (rng.chance(0.18)) tile.hasLantern = true;
+        if (rng.chance(0.20)) tile.hasLantern = true;
       } else if ((lx === 1 && ly === 8) || (lx === 8 && ly === 1)) {
         tile.kind = TILE_KIND.DOCK;
         tile.floorElev = 1.0;
         tile.deckElev = 1.0;
         tile.hasLantern = true;
       } else {
-        // Dense isometric building blocks
+        // Varied isometric building blocks
         tile.kind = TILE_KIND.BUILDING;
         tile.floorElev = terraceElev;
         tile.deckElev = terraceElev;
-        tile.buildingHeight = rng.range(1.5, 3.8);
+        tile.buildingHeight = rng.range(1.4, 3.4);
         tile.windowsLit = rng.int(2, 7);
-        if (rng.chance(0.42 + archetype.stallDensity * 0.3)) {
+        if (rng.chance(0.46 + archetype.stallDensity * 0.28)) {
           tile.hasAwning = true;
           tile.awningColors = rng.pick(archetype.awningPairs);
           tile.awningSide = rng.int(0, 1);
@@ -608,7 +688,7 @@ function layoutQuarterTiles(world, quarter, rng) {
 
   // Place this quarter's dedicated Sluice Gate beside a canal/street junction
   const sluiceLx = isMarketHero ? 7 : isLowMarketHero ? 8 : isLighthouseHero ? 5 : 5;
-  const sluiceLy = isMarketHero ? 7 : isLowMarketHero ? 6 : isLighthouseHero ? 6 : 5;
+  const sluiceLy = isMarketHero ? 6 : isLowMarketHero ? 6 : isLighthouseHero ? 6 : 5;
   const sluiceTile = getTile(world, x0 + sluiceLx, y0 + sluiceLy);
   sluiceTile.kind = TILE_KIND.SLUICE;
   sluiceTile.floorElev = Math.max(2.0, sluiceTile.floorElev);
@@ -709,6 +789,11 @@ function placeLandmarks(world, rng) {
       lx = 9;
       ly = 4;
       customName = 'Grand Tidewheel Lockhouse';
+    } else if (q.qx === 5 && q.qy === 4) {
+      template = LANDMARK_TEMPLATES[7]; // Harbor Gantry Crane
+      lx = 9;
+      ly = 4;
+      customName = 'Harbor Yards Gantry Crane';
     }
 
     addLandmark(q, lx, ly, template, customName);
@@ -910,14 +995,18 @@ function populateLivingWorld(world, rng) {
     }
   }
 
-  // Extra lively citizens on the Saffron Market quay and Low Quarter steps
+  // Extra lively citizens on the Saffron Market dry quay promenade, Low Quarter plinths, and Lighthouse causeway
   const heroNpcSpots = [
-    { wx: 36.4, wy: 19.6 },
-    { wx: 36.2, wy: 22.8 },
-    { wx: 37.8, wy: 22.2 },
-    { wx: 33.4, wy: 36.2 },
+    { wx: 36.2, wy: 19.6 },
+    { wx: 36.6, wy: 21.8 },
+    { wx: 36.4, wy: 23.2 },
+    { wx: 37.3, wy: 20.8 },
+    { wx: 37.1, wy: 22.6 },
+    { wx: 32.4, wy: 36.2 },
     { wx: 36.4, wy: 35.6 },
-    { wx: 48.2, wy: 5.4 },
+    { wx: 36.2, wy: 37.2 },
+    { wx: 47.6, wy: 5.5 },
+    { wx: 48.6, wy: 6.2 },
   ];
   for (let i = 0; i < heroNpcSpots.length; i++) {
     const spot = heroNpcSpots[i];

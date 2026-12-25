@@ -124,44 +124,44 @@ function drawTideConsequenceBanner(ctx, tideSystem, viewW) {
   const banner = tideSystem.banner;
   if (!banner) return;
 
-  const sideMargin = viewW >= 1180 ? 268 : Math.min(230, viewW * 0.21);
-  const bw = Math.max(460, Math.min(736, viewW - sideMargin * 2));
-  const bh = 74;
+  const sideMargin = viewW >= 1180 ? 256 : Math.min(220, viewW * 0.20);
+  const bw = Math.max(460, Math.min(744, viewW - sideMargin * 2));
+  const bh = 68;
   const bx = Math.round((viewW - bw) * 0.5);
-  const by = 48;
+  const by = 46;
 
   drawNauticalPanel(ctx, bx, by, bw, bh, 'banner');
 
   // Subtle brass heraldic side notches
   ctx.save();
   ctx.fillStyle = '#d6a44b';
-  ctx.fillRect(bx + 12, by + 12, 4, bh - 24);
-  ctx.fillRect(bx + bw - 16, by + 12, 4, bh - 24);
+  ctx.fillRect(bx + 12, by + 11, 4, bh - 22);
+  ctx.fillRect(bx + bw - 16, by + 11, 4, bh - 22);
 
   // Tide meter medallion on left of banner
   const meterStr = formatTideMetersShort(banner.meters);
-  const badgeX = bx + 26;
-  const badgeY = by + 13;
-  const badgeW = 68;
-  const badgeH = 48;
-  ctx.fillStyle = banner.rising ? '#1f5a67' : '#8d5736';
+  const badgeX = bx + 24;
+  const badgeY = by + 11;
+  const badgeW = 66;
+  const badgeH = 46;
+  ctx.fillStyle = banner.rising ? '#1b6478' : '#945633';
   ctx.fillRect(badgeX, badgeY, badgeW, badgeH);
-  ctx.strokeStyle = '#e3b862';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#e5ba62';
+  ctx.lineWidth = 1.6;
   ctx.strokeRect(badgeX, badgeY, badgeW, badgeH);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = `700 10px ${FONT_MONO}`;
-  ctx.fillStyle = '#f2dec0';
-  ctx.fillText(banner.rising ? 'TIDE ▲' : 'TIDE ▼', badgeX + badgeW * 0.5, badgeY + 13);
+  ctx.fillStyle = '#f5e4c6';
+  ctx.fillText(banner.rising ? 'TIDE ▲' : 'TIDE ▼', badgeX + badgeW * 0.5, badgeY + 12);
   ctx.font = `700 18px ${FONT_SERIF}`;
-  ctx.fillStyle = '#ffdf8e';
-  ctx.fillText(meterStr, badgeX + badgeW * 0.5, badgeY + 34);
+  ctx.fillStyle = '#ffe290';
+  ctx.fillText(meterStr, badgeX + badgeW * 0.5, badgeY + 32);
 
   // LARGEST TEXT ON SCREEN: Tide Consequence Headline (auto-fitted from 34px down only if viewport is narrow)
-  const textAreaX = badgeX + badgeW + 14;
-  const textAreaW = bw - (textAreaX - bx) - 24;
+  const textAreaX = badgeX + badgeW + 12;
+  const textAreaW = bw - (textAreaX - bx) - 22;
   let fontSize = viewW >= 1200 ? 34 : 26;
   ctx.font = `700 ${fontSize}px ${FONT_SERIF}`;
   while (fontSize > 20 && ctx.measureText(banner.headline).width > textAreaW) {
@@ -172,71 +172,94 @@ function drawTideConsequenceBanner(ctx, tideSystem, viewW) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const textCenterX = textAreaX + textAreaW * 0.5;
-  // Crisp ink shadow for instant readability
-  ctx.fillStyle = 'rgba(6, 14, 18, 0.8)';
-  ctx.fillText(banner.headline, textCenterX + 1.5, by + 29.5);
-  ctx.fillStyle = '#fff1cf';
-  ctx.fillText(banner.headline, textCenterX, by + 28);
+  ctx.fillStyle = 'rgba(6, 14, 18, 0.85)';
+  ctx.fillText(banner.headline, textCenterX + 1.5, by + 27.5);
+  ctx.fillStyle = '#fff3d4';
+  ctx.fillText(banner.headline, textCenterX, by + 26);
 
   // Consequence subline
-  ctx.font = `italic 13px ${FONT_SERIF}`;
-  ctx.fillStyle = '#e4be74';
+  ctx.font = `italic 12.5px ${FONT_SERIF}`;
+  ctx.fillStyle = '#ecc678';
   const sub = banner.subline.length > 84 ? `${banner.subline.slice(0, 81)}…` : banner.subline;
-  ctx.fillText(sub, textCenterX, by + 56);
+  ctx.fillText(sub, textCenterX, by + 52);
   ctx.restore();
 }
 
-/** Draws the corner minimap matching the live world's tide flooding, quarters, landmarks, route, player, and objective. */
+/** Computes fraction of traversable streets/causeways flooded inside one quarter at `tideMeters`. */
+function getQuarterFloodRatio(world, quarter, tideMeters) {
+  let flooded = 0;
+  let total = 0;
+  for (let ly = 1; ly < quarter.size; ly++) {
+    for (let lx = 1; lx < quarter.size; lx++) {
+      const tile = getTile(world, quarter.x0 + lx, quarter.y0 + ly);
+      if (!tile || tile.kind === TILE_KIND.BUILDING || tile.kind === TILE_KIND.LANDMARK) continue;
+      total += 1;
+      if (isTileFlooded(tile, tideMeters)) flooded += 1;
+    }
+  }
+  return total > 0 ? flooded / total : 0;
+}
+
+/** Draws the compact corner minimap matching live world tide flooding, quarters, landmarks, route, player & objective. */
 function drawCornerMinimap(ctx, state, hudRegions, time) {
   const { world, tideSystem, player, contracts } = state;
-  const mx = 16;
-  const my = 50;
-  const mw = 196;
-  const mh = 198;
+  const mx = 14;
+  const my = 48;
+  const mw = 172;
+  const mh = 174;
 
   drawNauticalPanel(ctx, mx, my, mw, mh, 'parchment');
 
   // Header
   ctx.save();
-  ctx.font = `700 11px ${FONT_MONO}`;
+  ctx.font = `700 10px ${FONT_MONO}`;
   ctx.fillStyle = '#47311b';
   ctx.textBaseline = 'top';
-  ctx.fillText('ARCHIPELAGO CHART', mx + 12, my + 10);
+  ctx.fillText('TIDE CHART', mx + 11, my + 9);
   ctx.fillStyle = '#7c572b';
-  ctx.fillText('[M] MAP', mx + mw - 58, my + 10);
+  ctx.fillText('[M] MAP', mx + mw - 53, my + 9);
 
   // Map canvas box
-  const mapX = mx + 12;
-  const mapY = my + 26;
-  const mapW = mw - 24; // 172px
-  const mapH = 144;
+  const mapX = mx + 11;
+  const mapY = my + 24;
+  const mapW = mw - 22; // 150px
+  const mapH = 124;
   const cellW = mapW / MAP_SIZE;
   const cellH = mapH / MAP_SIZE;
   const tideMeters = tideSystem.targetMeters;
 
   // Background deep harbor water
-  ctx.fillStyle = '#164552';
+  ctx.fillStyle = '#0f4c62';
   ctx.fillRect(mapX, mapY, mapW, mapH);
 
-  // Rasterize 84x84 world accurately at current tide (step 1 tile)
+  // Rasterize 84x84 world accurately at current tide with vibrant blue flood contrast
   for (let ty = 0; ty < MAP_SIZE; ty++) {
     for (let tx = 0; tx < MAP_SIZE; tx++) {
       const tile = getTile(world, tx, ty);
       if (!tile) continue;
       const flooded = isTileFlooded(tile, tideMeters);
       if (tile.kind === TILE_KIND.BUILDING || tile.kind === TILE_KIND.LANDMARK) {
-        ctx.fillStyle = tile.kind === TILE_KIND.LANDMARK ? '#b54d32' : '#c69d73';
+        ctx.fillStyle = tile.kind === TILE_KIND.LANDMARK ? '#c24d30' : '#c9996d';
       } else if (flooded) {
-        ctx.fillStyle = tile.kind === TILE_KIND.CANAL ? '#144452' : '#256c7a';
+        ctx.fillStyle = tile.kind === TILE_KIND.CANAL ? '#0f4c62' : '#248db0';
       } else {
-        ctx.fillStyle = tile.kind === TILE_KIND.CAUSEWAY ? '#e8d7b2' : '#dfd0ad';
+        ctx.fillStyle = tile.kind === TILE_KIND.CAUSEWAY ? '#f0e0ba' : '#e8d7b2';
       }
       ctx.fillRect(mapX + tx * cellW, mapY + ty * cellH, Math.ceil(cellW), Math.ceil(cellH));
     }
   }
 
+  // Subtle cerulean flood tint on quarters whose streets are flooded so flood zones read blue at a glance
+  for (let qi = 0; qi < world.quarters.length; qi++) {
+    const q = world.quarters[qi];
+    if (getQuarterFloodRatio(world, q, tideMeters) >= 0.42) {
+      ctx.fillStyle = 'rgba(30, 140, 182, 0.24)';
+      ctx.fillRect(mapX + q.x0 * cellW, mapY + q.y0 * cellH, q.size * cellW, q.size * cellH);
+    }
+  }
+
   // Quarter grid hairlines (6x6 = 36 quarters)
-  ctx.strokeStyle = 'rgba(84, 58, 30, 0.35)';
+  ctx.strokeStyle = 'rgba(72, 48, 24, 0.38)';
   ctx.lineWidth = 0.8;
   for (let g = 1; g < QUARTER_GRID; g++) {
     const gx = mapX + g * QUARTER_SIZE * cellW;
@@ -250,25 +273,28 @@ function drawCornerMinimap(ctx, state, hudRegions, time) {
   }
 
   // Landmark golden diamonds (48 landmarks)
-  ctx.fillStyle = '#f2be54';
+  ctx.fillStyle = '#f8c858';
   for (let i = 0; i < world.landmarks.length; i++) {
     const lm = world.landmarks[i];
     const lx = mapX + lm.wx * cellW;
     const ly = mapY + lm.wy * cellH;
-    ctx.fillRect(lx - 1.5, ly - 1.5, 3, 3);
+    ctx.fillRect(lx - 1.3, ly - 1.3, 2.6, 2.6);
   }
 
-  // Active route line drawn on minimap
+  // Active route line drawn prominently on minimap (dark casing + bright boat/foot colors)
   if (player.route && player.route.path.length > 1) {
-    ctx.lineWidth = 2.2;
-    for (let i = 0; i < player.route.path.length - 1; i++) {
-      const a = player.route.path[i];
-      const b = player.route.path[i + 1];
-      ctx.strokeStyle = b.mode === 'boat' ? '#84efe8' : '#ffe17d';
-      ctx.beginPath();
-      ctx.moveTo(mapX + a.wx * cellW, mapY + a.wy * cellH);
-      ctx.lineTo(mapX + b.wx * cellW, mapY + b.wy * cellH);
-      ctx.stroke();
+    ctx.lineCap = 'round';
+    for (let pass = 0; pass < 2; pass++) {
+      ctx.lineWidth = pass === 0 ? 4.2 : 2.3;
+      for (let i = 0; i < player.route.path.length - 1; i++) {
+        const a = player.route.path[i];
+        const b = player.route.path[i + 1];
+        ctx.strokeStyle = pass === 0 ? 'rgba(10, 26, 36, 0.85)' : (b.mode === 'boat' ? '#6ef7f0' : '#ffe066');
+        ctx.beginPath();
+        ctx.moveTo(mapX + a.wx * cellW, mapY + a.wy * cellH);
+        ctx.lineTo(mapX + b.wx * cellW, mapY + b.wy * cellH);
+        ctx.stroke();
+      }
     }
   }
 
@@ -277,15 +303,15 @@ function drawCornerMinimap(ctx, state, hudRegions, time) {
   if (obj) {
     const ox = mapX + obj.wx * cellW;
     const oy = mapY + obj.wy * cellH;
-    const pulse = 3.5 + Math.sin(time * 4.5) * 1.4;
+    const pulse = 3.4 + Math.sin(time * 4.5) * 1.2;
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.arc(ox, oy, pulse + 2, 0, Math.PI * 2);
+    ctx.arc(ox, oy, pulse + 1.8, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = contracts.activeContract ? contracts.activeContract.lantern.glassColor : '#6bc7e8';
     ctx.beginPath();
-    ctx.arc(ox, oy, 3.6, 0, Math.PI * 2);
+    ctx.arc(ox, oy, 3.4, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -294,11 +320,11 @@ function drawCornerMinimap(ctx, state, hudRegions, time) {
   const py = mapY + player.wy * cellH;
   ctx.fillStyle = '#24170c';
   ctx.beginPath();
-  ctx.arc(px, py, 4.8, 0, Math.PI * 2);
+  ctx.arc(px, py, 4.6, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#ffcf5c';
   ctx.beginPath();
-  ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+  ctx.arc(px, py, 3.0, 0, Math.PI * 2);
   ctx.fill();
 
   // Inner brass bezel around minimap
@@ -307,10 +333,10 @@ function drawCornerMinimap(ctx, state, hudRegions, time) {
   ctx.strokeRect(mapX, mapY, mapW, mapH);
 
   // Footer: current quarter name
-  ctx.font = `700 11.5px ${FONT_SERIF}`;
+  ctx.font = `700 11px ${FONT_SERIF}`;
   ctx.fillStyle = '#3f2a15';
   const qName = player.currentQuarter ? player.currentQuarter.name : 'Saffron Market';
-  ctx.fillText(qName, mx + 12, my + 176);
+  ctx.fillText(qName, mx + 11, my + 153);
   ctx.restore();
 
   hudRegions.minimap = { x: mapX, y: mapY, w: mapW, h: mapH };
@@ -319,10 +345,10 @@ function drawCornerMinimap(ctx, state, hudRegions, time) {
 /** Draws the top-right parchment Task Card ("Deliver the blue lantern to Observatory Steps — 2:41 to dusk"). */
 function drawTaskCard(ctx, state, viewW) {
   const { contracts, player, tideSystem } = state;
-  const cw = 250;
-  const ch = 188;
-  const cx = viewW - cw - 16;
-  const cy = 50;
+  const cw = 238;
+  const ch = 172;
+  const cx = viewW - cw - 14;
+  const cy = 48;
 
   drawNauticalPanel(ctx, cx, cy, cw, ch, 'parchment');
 
@@ -331,52 +357,52 @@ function drawTaskCard(ctx, state, viewW) {
   const lantern = active ? active.lantern : { glassColor: '#6bc7e8', frameColor: '#d9a84e', title: 'Blue Lantern' };
 
   // Painted mini lantern emblem in top-left of card
-  const ix = cx + 26;
-  const iy = cy + 28;
+  const ix = cx + 24;
+  const iy = cy + 26;
   ctx.fillStyle = lantern.glassColor;
   ctx.beginPath();
-  ctx.arc(ix, iy, 11, 0, Math.PI * 2);
+  ctx.arc(ix, iy, 10, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = '#6f4c22';
   ctx.lineWidth = 2;
   ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  ctx.fillStyle = 'rgba(255,255,255,0.68)';
   ctx.beginPath();
-  ctx.arc(ix - 3, iy - 3, 3.2, 0, Math.PI * 2);
+  ctx.arc(ix - 3, iy - 3, 3.0, 0, Math.PI * 2);
   ctx.fill();
 
   // Header label
   ctx.textBaseline = 'top';
-  ctx.font = `700 10.5px ${FONT_MONO}`;
+  ctx.font = `700 10px ${FONT_MONO}`;
   ctx.fillStyle = '#7b5528';
-  ctx.fillText(contracts.phase === 'pickup' ? 'LANTERN PICKUP' : 'ACTIVE DELIVERY', cx + 44, cy + 12);
+  ctx.fillText(contracts.phase === 'pickup' ? 'LANTERN PICKUP' : 'ACTIVE DELIVERY', cx + 40, cy + 11);
 
   // Dusk timer pill in warm terracotta/ink
   const clockStr = formatDuskClock(contracts.duskRemaining);
-  ctx.font = `700 14px ${FONT_MONO}`;
-  ctx.fillStyle = contracts.duskRemaining < 40 ? '#a83324' : '#2e4a52';
-  ctx.fillText(`${clockStr} dusk`, cx + cw - 88, cy + 11);
+  ctx.font = `700 13.5px ${FONT_MONO}`;
+  ctx.fillStyle = contracts.duskRemaining < 40 ? '#a83324' : '#1d515e';
+  ctx.fillText(`${clockStr} dusk`, cx + cw - 84, cy + 10);
 
-  // Contract Headline (e.g. "Deliver the blue lantern to Observatory Steps — 2:41 to dusk")
+  // Contract Headline
   const headline = getTaskCardHeadline(contracts);
-  ctx.font = `700 13.5px ${FONT_SERIF}`;
+  ctx.font = `700 12.8px ${FONT_SERIF}`;
   ctx.fillStyle = '#261a0e';
-  const lines = wrapTextLines(ctx, headline, cw - 60);
+  const lines = wrapTextLines(ctx, headline, cw - 52);
   for (let i = 0; i < Math.min(3, lines.length); i++) {
-    ctx.fillText(lines[i], cx + 44, cy + 29 + i * 16);
+    ctx.fillText(lines[i], cx + 40, cy + 27 + i * 15);
   }
 
   // Dusk progress bar
-  const barX = cx + 14;
-  const barY = cy + 84;
-  const barW = cw - 28;
-  const barH = 8;
+  const barX = cx + 13;
+  const barY = cy + 77;
+  const barW = cw - 26;
+  const barH = 7;
   ctx.fillStyle = '#cbb793';
   ctx.fillRect(barX, barY, barW, barH);
   const remFrac = Math.max(0, Math.min(1, contracts.duskRemaining / contracts.duskTotal));
   const barGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
   barGrad.addColorStop(0, '#c8643a');
-  barGrad.addColorStop(1, '#e6b450');
+  barGrad.addColorStop(1, '#e8b64e');
   ctx.fillStyle = barGrad;
   ctx.fillRect(barX, barY, barW * remFrac, barH);
   ctx.strokeStyle = '#7e5c2d';
@@ -384,68 +410,69 @@ function drawTaskCard(ctx, state, viewW) {
   ctx.strokeRect(barX, barY, barW, barH);
 
   // Delivery stats strip
-  ctx.font = `700 11.5px ${FONT_MONO}`;
+  ctx.font = `700 11px ${FONT_MONO}`;
   ctx.fillStyle = '#3b2816';
-  ctx.fillText(`DELIVERIES ${contracts.completedCount}/${contracts.targetDeliveries}`, cx + 14, cy + 99);
-  ctx.fillText(`STREAK x${contracts.streak}`, cx + cw - 82, cy + 99);
+  ctx.fillText(`DELIVERIES ${contracts.completedCount}/${contracts.targetDeliveries}`, cx + 13, cy + 90);
+  ctx.fillText(`STREAK x${contracts.streak}`, cx + cw - 78, cy + 90);
   ctx.fillStyle = '#6c4922';
-  ctx.fillText(`SCORE ${contracts.score.toLocaleString('en-US')}`, cx + 14, cy + 116);
-  ctx.fillText(`TIDE ${formatTideMetersShort(tideSystem.targetMeters)}`, cx + cw - 82, cy + 116);
+  ctx.fillText(`SCORE ${contracts.score.toLocaleString('en-US')}`, cx + 13, cy + 105);
+  ctx.fillText(`TIDE ${formatTideMetersShort(tideSystem.targetMeters)}`, cx + cw - 78, cy + 105);
 
   // Stance / Boat mode brass badge at bottom of card
-  const modeY = cy + 138;
-  ctx.fillStyle = player.inBoat ? '#194f5c' : '#5e4429';
-  ctx.fillRect(cx + 12, modeY, cw - 24, 36);
-  ctx.strokeStyle = '#c89b49';
+  const modeY = cy + 125;
+  ctx.fillStyle = player.inBoat ? '#175a6c' : '#5e4429';
+  ctx.fillRect(cx + 11, modeY, cw - 22, 35);
+  ctx.strokeStyle = '#d1a34b';
   ctx.lineWidth = 1.2;
-  ctx.strokeRect(cx + 12, modeY, cw - 24, 36);
+  ctx.strokeRect(cx + 11, modeY, cw - 22, 35);
 
-  ctx.font = `700 12px ${FONT_MONO}`;
+  ctx.font = `700 11.5px ${FONT_MONO}`;
   ctx.fillStyle = '#fceec8';
-  ctx.fillText(player.inBoat ? 'LANTERN BOAT · CANAL MODE' : 'ON FOOT · DRY QUAY MODE', cx + 20, modeY + 5);
-  ctx.font = `11px ${FONT_SERIF}`;
-  ctx.fillStyle = '#e5cb94';
+  ctx.fillText(player.inBoat ? 'LANTERN BOAT · CANAL MODE' : 'ON FOOT · DRY QUAY MODE', cx + 18, modeY + 5);
+  ctx.font = `10.8px ${FONT_SERIF}`;
+  ctx.fillStyle = '#e8ce96';
   const toggleHint = player.canToggleBoat
     ? (player.inBoat ? '[F] Step ashore onto dry quay' : '[F] Board moored lantern boat')
     : (player.inBoat ? 'Steer to dry quay to dismount' : 'Walk to canal edge to launch boat');
-  ctx.fillText(toggleHint, cx + 20, modeY + 20);
+  ctx.fillText(toggleHint, cx + 18, modeY + 19);
   ctx.restore();
 }
 
 /** Draws the bottom-right Sluice Decision Card offering Raise / Lower / Hold tide choices with route consequences. */
 function drawSluiceDecisionCard(ctx, state, viewW, viewH, hudRegions, pointer) {
   const { tideSystem, player } = state;
-  const cw = 300;
-  const ch = 214;
-  const cx = viewW - cw - 16;
-  const cy = viewH - ch - 36;
+  const cw = 286;
+  const ch = 198;
+  const cx = viewW - cw - 14;
+  const cy = viewH - ch - 34;
 
   drawNauticalPanel(ctx, cx, cy, cw, ch, 'parchment');
   hudRegions.decisions = [];
 
   ctx.save();
   ctx.textBaseline = 'top';
-  ctx.font = `700 11px ${FONT_MONO}`;
+  ctx.font = `700 10.2px ${FONT_MONO}`;
   ctx.fillStyle = '#7c5426';
   const gateName = player.nearSluice && player.nearSluice.sluice
     ? player.nearSluice.sluice.name.toUpperCase()
     : 'SLUICE GATE';
-  ctx.fillText(`SLUICE GATE · ${gateName.slice(0, 22)}`, cx + 14, cy + 11);
+  const headerStr = `SLUICE · ${gateName}`;
+  ctx.fillText(headerStr.length > 34 ? `${headerStr.slice(0, 33)}…` : headerStr, cx + 13, cy + 10);
 
-  ctx.font = `700 14.5px ${FONT_SERIF}`;
+  ctx.font = `700 14px ${FONT_SERIF}`;
   ctx.fillStyle = '#23180d';
-  ctx.fillText(`Tide Choice (${formatTideMetersShort(tideSystem.targetMeters)} · ${tideSystem.stateName})`, cx + 14, cy + 27);
+  ctx.fillText(`Tide Choice (${formatTideMetersShort(tideSystem.targetMeters)} · ${tideSystem.stateName})`, cx + 13, cy + 25);
 
   const options = tideSystem.decisionOptions || [];
-  const rowStartY = cy + 52;
-  const rowH = 48;
+  const rowStartY = cy + 48;
+  const rowH = 44;
   const rowGap = 5;
 
   for (let i = 0; i < options.length; i++) {
     const opt = options[i];
-    const rx = cx + 12;
+    const rx = cx + 11;
     const ry = rowStartY + i * (rowH + rowGap);
-    const rw = cw - 24;
+    const rw = cw - 22;
     const hovered =
       pointer && pointer.inside &&
       pointer.x >= rx && pointer.x <= rx + rw &&
@@ -457,9 +484,9 @@ function drawSluiceDecisionCard(ctx, state, viewW, viewH, hudRegions, pointer) {
       : hovered
         ? '#fff5df'
         : opt.id === 'raise'
-          ? 'rgba(30, 86, 98, 0.13)'
+          ? 'rgba(24, 96, 114, 0.14)'
           : opt.id === 'lower'
-            ? 'rgba(168, 92, 52, 0.13)'
+            ? 'rgba(168, 92, 52, 0.14)'
             : 'rgba(110, 88, 56, 0.10)';
     ctx.fillRect(rx, ry, rw, rowH);
     ctx.strokeStyle = hovered ? '#c78c2e' : '#94703c';
@@ -467,31 +494,31 @@ function drawSluiceDecisionCard(ctx, state, viewW, viewH, hudRegions, pointer) {
     ctx.strokeRect(rx, ry, rw, rowH);
 
     // Key square badge [E] / [Q] / [H]
-    ctx.fillStyle = opt.id === 'raise' ? '#1b5361' : opt.id === 'lower' ? '#8c492e' : '#584733';
-    ctx.fillRect(rx + 6, ry + 7, 26, 34);
+    ctx.fillStyle = opt.id === 'raise' ? '#175a6c' : opt.id === 'lower' ? '#8c492e' : '#584733';
+    ctx.fillRect(rx + 5, ry + 6, 25, 32);
     ctx.strokeStyle = '#dfaf54';
     ctx.lineWidth = 1;
-    ctx.strokeRect(rx + 6, ry + 7, 26, 34);
+    ctx.strokeRect(rx + 5, ry + 6, 25, 32);
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `700 14px ${FONT_MONO}`;
+    ctx.font = `700 13.5px ${FONT_MONO}`;
     ctx.fillStyle = '#fff0cb';
-    ctx.fillText(opt.key, rx + 19, ry + 24);
+    ctx.fillText(opt.key, rx + 17.5, ry + 22);
 
     // Action title & consequence text
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.font = `700 12.5px ${FONT_MONO}`;
+    ctx.font = `700 12px ${FONT_MONO}`;
     ctx.fillStyle = opt.enabled ? '#23170c' : '#7b6c58';
-    ctx.fillText(opt.actionLabel, rx + 40, ry + 6);
+    ctx.fillText(opt.actionLabel, rx + 37, ry + 5);
 
-    ctx.font = `11.5px ${FONT_SERIF}`;
+    ctx.font = `11px ${FONT_SERIF}`;
     ctx.fillStyle = '#47341e';
-    const consLines = wrapTextLines(ctx, opt.consequence, rw - 48);
-    ctx.fillText(consLines[0] || '', rx + 40, ry + 23);
+    const consLines = wrapTextLines(ctx, opt.consequence, rw - 44);
+    ctx.fillText(consLines[0] || '', rx + 37, ry + 21);
     if (consLines[1]) {
-      ctx.fillText(consLines[1], rx + 40, ry + 35);
+      ctx.fillText(consLines[1], rx + 37, ry + 32);
     }
 
     hudRegions.decisions.push({ id: opt.id, x: rx, y: ry, w: rw, h: rowH, enabled: opt.enabled });
@@ -604,8 +631,11 @@ function drawFullMapOverlay(ctx, state, viewW, viewH, hudRegions, time) {
     padY + 38,
   );
 
-  // Rasterize 84x84 archipelago with crystal-clear tide flood overlay!
-  ctx.fillStyle = '#134250';
+  // Precompute flooded-quarter flags so flooded quarters read unmistakably BLUE at a glance!
+  const quarterFloodFlags = world.quarters.map((q) => getQuarterFloodRatio(world, q, tideMeters) >= 0.40);
+
+  // Rasterize 84x84 archipelago with vivid blue flooded-quarter contrast!
+  ctx.fillStyle = '#0e4960';
   ctx.fillRect(chartX, chartY, chartW, chartH);
 
   for (let ty = 0; ty < MAP_SIZE; ty++) {
@@ -614,25 +644,42 @@ function drawFullMapOverlay(ctx, state, viewW, viewH, hudRegions, time) {
       if (!tile) continue;
       const flooded = isTileFlooded(tile, tideMeters);
       const floodsNextStep = !flooded && isTileFlooded(tile, tideMeters + 0.5);
+      const inFloodedQuarter = quarterFloodFlags[tile.quarterIndex];
 
       if (tile.kind === TILE_KIND.BUILDING) {
-        ctx.fillStyle = '#b98f66';
+        // Flooded-quarter rooftops take a cool slate-blue cartographic cast while dry ridges stay warm terracotta!
+        ctx.fillStyle = inFloodedQuarter ? '#628d9e' : '#c68d5e';
       } else if (tile.kind === TILE_KIND.LANDMARK) {
-        ctx.fillStyle = '#b5492e';
+        ctx.fillStyle = '#c44a2c';
       } else if (flooded) {
-        ctx.fillStyle = tile.kind === TILE_KIND.CANAL ? '#144452' : '#246d7b';
+        ctx.fillStyle = tile.kind === TILE_KIND.CANAL ? '#0e4d65' : '#2590b5';
       } else if (floodsNextStep) {
         // Tidal wash preview band showing exactly what floods on next +0.5m raise!
-        ctx.fillStyle = '#739f98';
+        ctx.fillStyle = '#6dbcb4';
       } else {
-        ctx.fillStyle = tile.kind === TILE_KIND.CAUSEWAY ? '#efe0bc' : '#e4d3b0';
+        ctx.fillStyle = tile.kind === TILE_KIND.CAUSEWAY ? '#f6e7c4' : '#eddcb6';
       }
       ctx.fillRect(chartX + tx * cellW, chartY + ty * cellH, Math.ceil(cellW), Math.ceil(cellH));
     }
   }
 
-  // Quarter borders + ALL 36 legible Quarter Names!
-  ctx.strokeStyle = 'rgba(72, 48, 24, 0.52)';
+  // Translucent cerulean flood overlay wash + blue border over flooded quarters!
+  for (let qi = 0; qi < world.quarters.length; qi++) {
+    if (!quarterFloodFlags[qi]) continue;
+    const q = world.quarters[qi];
+    const qx0 = chartX + q.x0 * cellW;
+    const qy0 = chartY + q.y0 * cellH;
+    const qw = q.size * cellW;
+    const qh = q.size * cellH;
+    ctx.fillStyle = 'rgba(28, 146, 192, 0.28)';
+    ctx.fillRect(qx0, qy0, qw, qh);
+    ctx.strokeStyle = 'rgba(128, 224, 248, 0.55)';
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(qx0 + 1, qy0 + 1, qw - 2, qh - 2);
+  }
+
+  // Quarter borders (6x6 = 36 quarters)
+  ctx.strokeStyle = 'rgba(56, 38, 18, 0.58)';
   ctx.lineWidth = 1.2;
   for (let g = 0; g <= QUARTER_GRID; g++) {
     const gx = chartX + g * QUARTER_SIZE * cellW;
@@ -650,7 +697,7 @@ function drawFullMapOverlay(ctx, state, viewW, viewH, hudRegions, time) {
     const lm = world.landmarks[i];
     const lx = chartX + lm.wx * cellW;
     const ly = chartY + lm.wy * cellH;
-    ctx.fillStyle = '#ffd56e';
+    ctx.fillStyle = '#ffd96e';
     ctx.beginPath();
     ctx.moveTo(lx, ly - 4.2);
     ctx.lineTo(lx + 4.2, ly);
@@ -663,33 +710,77 @@ function drawFullMapOverlay(ctx, state, viewW, viewH, hudRegions, time) {
     ctx.stroke();
   }
 
-  // Active tide-aware route line (color coded Foot vs Boat)
+  // Quarter nameplates over all 36 quarters (positioned slightly lower inside each cell so route lines pop cleanly)
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 10px ${FONT_SERIF}`;
+  for (let qi = 0; qi < world.quarters.length; qi++) {
+    const q = world.quarters[qi];
+    const isFloodedQ = quarterFloodFlags[qi];
+    const qcx = chartX + (q.x0 + QUARTER_SIZE * 0.5) * cellW;
+    const qcy = chartY + (q.y0 + QUARTER_SIZE * 0.78) * cellH;
+    const displayName = isFloodedQ ? `≈ ${q.name}` : q.name;
+    const labelW = ctx.measureText(displayName).width + 8;
+    ctx.fillStyle = isFloodedQ ? 'rgba(11, 52, 72, 0.84)' : 'rgba(42, 30, 18, 0.78)';
+    ctx.fillRect(qcx - labelW * 0.5, qcy - 7, labelW, 14);
+    ctx.fillStyle = isFloodedQ ? '#cbf4ff' : '#fbf0d8';
+    ctx.fillText(displayName, qcx, qcy + 0.5);
+  }
+
+  // PROMINENT PLOTTED ROUTE ON TOP OF MAP (distinct Cyan Boat Leg + Gold Foot Leg with dark casing & transfer rings!)
   if (player.route && player.route.path.length > 1) {
-    ctx.lineWidth = 3.4;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Outer dark navy casing so route leaps off the map
+    ctx.strokeStyle = 'rgba(8, 22, 30, 0.92)';
+    ctx.lineWidth = 8.5;
+    ctx.beginPath();
+    for (let i = 0; i < player.route.path.length; i++) {
+      const p = player.route.path[i];
+      const rx = chartX + p.wx * cellW;
+      const ry = chartY + p.wy * cellH;
+      if (i === 0) ctx.moveTo(rx, ry);
+      else ctx.lineTo(rx, ry);
+    }
+    ctx.stroke();
+
+    // Inner bright color-coded legs (Cyan = Lantern Boat Leg, Gold = Foot Courier Leg)
+    const transitions = [];
     for (let i = 0; i < player.route.path.length - 1; i++) {
       const a = player.route.path[i];
       const b = player.route.path[i + 1];
-      ctx.strokeStyle = b.mode === 'boat' ? '#85f3ea' : '#ffdd6b';
+      const isBoat = b.mode === 'boat';
+      if (i > 0 && a.mode !== b.mode) {
+        transitions.push({ x: chartX + a.wx * cellW, y: chartY + a.wy * cellH, toBoat: isBoat });
+      }
+      ctx.strokeStyle = isBoat ? '#5bf7f0' : '#ffcf48';
+      ctx.lineWidth = 4.6;
+      ctx.setLineDash(isBoat ? [] : [7, 4]);
       ctx.beginPath();
       ctx.moveTo(chartX + a.wx * cellW, chartY + a.wy * cellH);
       ctx.lineTo(chartX + b.wx * cellW, chartY + b.wy * cellH);
       ctx.stroke();
     }
-  }
+    ctx.setLineDash([]);
 
-  // Quarter nameplates over all 36 quarters
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = `700 10.5px ${FONT_SERIF}`;
-  for (let qi = 0; qi < world.quarters.length; qi++) {
-    const q = world.quarters[qi];
-    const qcx = chartX + (q.x0 + QUARTER_SIZE * 0.5) * cellW;
-    const qcy = chartY + (q.y0 + QUARTER_SIZE * 0.5) * cellH;
-    const labelW = ctx.measureText(q.name).width + 8;
-    ctx.fillStyle = 'rgba(20, 35, 42, 0.74)';
-    ctx.fillRect(qcx - labelW * 0.5, qcy - 7.5, labelW, 15);
-    ctx.fillStyle = '#f8ecd4';
-    ctx.fillText(q.name, qcx, qcy + 0.5);
+    // Highlight Boat <-> Foot transfer points along route
+    for (let i = 0; i < transitions.length; i++) {
+      const tr = transitions[i];
+      ctx.fillStyle = '#102630';
+      ctx.beginPath();
+      ctx.arc(tr.x, tr.y, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = tr.toBoat ? '#5bf7f0' : '#ffcf48';
+      ctx.beginPath();
+      ctx.arc(tr.x, tr.y, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   // Objective lantern beacon + label
@@ -697,15 +788,15 @@ function drawFullMapOverlay(ctx, state, viewW, viewH, hudRegions, time) {
   if (obj) {
     const ox = chartX + obj.wx * cellW;
     const oy = chartY + obj.wy * cellH;
-    const pulse = 7 + Math.sin(time * 4) * 2;
+    const pulse = 9 + Math.sin(time * 4) * 2;
     ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.6;
     ctx.beginPath();
     ctx.arc(ox, oy, pulse, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = contracts.activeContract ? contracts.activeContract.lantern.glassColor : '#6bc7e8';
     ctx.beginPath();
-    ctx.arc(ox, oy, 5.2, 0, Math.PI * 2);
+    ctx.arc(ox, oy, 6.2, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -714,11 +805,14 @@ function drawFullMapOverlay(ctx, state, viewW, viewH, hudRegions, time) {
   const py = chartY + player.wy * cellH;
   ctx.fillStyle = '#1b1209';
   ctx.beginPath();
-  ctx.arc(px, py, 7, 0, Math.PI * 2);
+  ctx.arc(px, py, 8.2, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#ffcf54';
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = '#ffd24d';
   ctx.beginPath();
-  ctx.arc(px, py, 4.8, 0, Math.PI * 2);
+  ctx.arc(px, py, 5.2, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.strokeStyle = '#795629';
@@ -735,12 +829,12 @@ function drawFullMapOverlay(ctx, state, viewW, viewH, hudRegions, time) {
   ctx.fillText('TIDE OVERLAY KEY', sx, sy);
 
   const legendItems = [
-    { color: '#144452', label: 'Deep Canal (Always Boat)' },
-    { color: '#246d7b', label: 'Flooded Street (Boat Now)' },
-    { color: '#739f98', label: 'Floods at Next +0.5m Tide' },
-    { color: '#e4d3b0', label: 'Dry Street / Causeway (Foot)' },
-    { color: '#85f3ea', label: 'Route: Lantern Boat Leg' },
-    { color: '#ffdd6b', label: 'Route: Foot Courier Leg' },
+    { color: '#0e4d65', label: 'Deep Canal (Always Boat)' },
+    { color: '#2590b5', label: 'Flooded Quarter / Street (Boat)' },
+    { color: '#6dbcb4', label: 'Floods at Next +0.5m Tide' },
+    { color: '#eddcb6', label: 'Dry Quarter / Ridge (Foot)' },
+    { color: '#5bf7f0', label: 'Plotted Route: Boat Leg' },
+    { color: '#ffcf48', label: 'Plotted Route: Foot Leg' },
   ];
   for (let i = 0; i < legendItems.length; i++) {
     const ly = sy + 20 + i * 21;
@@ -754,7 +848,7 @@ function drawFullMapOverlay(ctx, state, viewW, viewH, hudRegions, time) {
     ctx.fillText(legendItems[i].label, sx + 22, ly + 1);
   }
 
-  // 12 Tide States Ladder (clickable!)
+  // 12 Tide States Ladder (clickable, with bold highlight on active tide!)
   const ladderY = sy + 158;
   ctx.font = `700 12px ${FONT_MONO}`;
   ctx.fillStyle = '#3c2815';
@@ -768,18 +862,19 @@ function drawFullMapOverlay(ctx, state, viewW, viewH, hudRegions, time) {
     const ry = ladderY + 18 + rowPos * (rowH + 1);
     const active = idx === tideSystem.stateIndex;
 
-    ctx.fillStyle = active ? '#1a515e' : 'rgba(130, 102, 62, 0.14)';
+    ctx.fillStyle = active ? '#15627c' : 'rgba(130, 102, 62, 0.14)';
     ctx.fillRect(sx, ry, sidePanelW - 6, rowH);
-    ctx.strokeStyle = active ? '#e2b254' : 'rgba(122, 92, 48, 0.45)';
-    ctx.lineWidth = active ? 1.6 : 0.9;
+    ctx.strokeStyle = active ? '#ffcf54' : 'rgba(122, 92, 48, 0.45)';
+    ctx.lineWidth = active ? 2.4 : 0.9;
     ctx.strokeRect(sx, ry, sidePanelW - 6, rowH);
 
     ctx.font = `700 11px ${FONT_MONO}`;
-    ctx.fillStyle = active ? '#ffdf88' : '#3a2715';
-    ctx.fillText(st.label.padStart(5, ' '), sx + 6, ry + 5);
-    ctx.font = `11.5px ${FONT_SERIF}`;
-    ctx.fillStyle = active ? '#f8ecd4' : '#4a351e';
-    ctx.fillText(st.name, sx + 54, ry + 5);
+    ctx.fillStyle = active ? '#ffe278' : '#3a2715';
+    const prefix = active ? '▶' : ' ';
+    ctx.fillText(`${prefix}${st.label.padStart(5, ' ')}`, sx + 4, ry + 5);
+    ctx.font = active ? `700 11.5px ${FONT_SERIF}` : `11.5px ${FONT_SERIF}`;
+    ctx.fillStyle = active ? '#ffffff' : '#4a351e';
+    ctx.fillText(st.name, sx + 56, ry + 5);
 
     hudRegions.mapTideButtons.push({
       stateIndex: idx,
